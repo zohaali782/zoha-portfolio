@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zoha Ali — Digital Marketer & Full-Stack Developer</title>
+<meta name="description" content="Zoha Ali — digital marketer and full-stack developer in Multan, Pakistan. SEO, social media growth, paid ads, brand design and conversion-focused web development." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#171510;          /* warm espresso near-black */
+  --ink-2:#211d16;
+  --paper:#F4EEE2;        /* warm porcelain */
+  --paper-2:#EBE3D2;
+  --card:#FBF7EE;
+  --ochre:#E0A020;        /* the photo's mustard-gold */
+  --ochre-deep:#B97D11;
+  --ochre-soft:#F2C969;
+  --slate:#2B3346;        /* resume navy */
+  --rise:#2BA06A;         /* analytics "growth" green */
+  --rise-soft:#6FCBA0;
+  --line:rgba(23,21,16,.12);
+  --line-d:rgba(244,238,226,.14);
+  --muted:#6c6557;
+  --muted-d:#a59c89;
+  --shadow:0 24px 60px -28px rgba(23,21,16,.45);
+  --shadow-sm:0 10px 30px -18px rgba(23,21,16,.4);
+  --r:18px;
+  --maxw:1200px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Space Grotesk",system-ui,sans-serif;
+  background:var(--paper);color:var(--ink);
+  line-height:1.6;overflow-x:hidden;
+  font-feature-settings:"tnum" 0;
+}
+img{display:block;max-width:100%}
+.gitem img,.lb-img,.case-media img,.photo-frame img{
+  -webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;user-drag:none;
+  user-select:none;-webkit-user-select:none;-moz-user-select:none;
+  -webkit-touch-callout:none;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--ochre);color:var(--ink)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
+
+h1,h2,h3,h4,.serif{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto}
+.eyebrow{
+  font-family:"Space Grotesk",sans-serif;font-weight:500;
+  text-transform:uppercase;letter-spacing:.26em;font-size:.72rem;
+  color:var(--ochre-deep);display:inline-flex;align-items:center;gap:.6em;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--ochre-deep);display:inline-block}
+section{position:relative}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 26px;transition:all .4s var(--ease);
+}
+.nav.scrolled{
+  background:color-mix(in srgb,var(--paper) 86%,transparent);
+  backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:10px 26px;
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:.02em}
+.monogram{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:var(--ink);color:var(--ochre);font-family:"Fraunces";font-weight:600;
+  font-size:1.05rem;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.monogram::after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 40%,rgba(224,160,32,.4));mix-blend-mode:screen}
+.brand small{display:block;font-size:.62rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--ink);opacity:.78;transition:opacity .2s;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--ochre);transition:width .3s var(--ease)}
+.nav-links a:hover{opacity:1}.nav-links a:hover::after{width:100%}
+.btn{
+  display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:.85rem;
+  padding:.7em 1.25em;border-radius:100px;border:1.5px solid transparent;cursor:pointer;
+  transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .25s;
+  font-family:inherit;
+}
+.btn-fill{background:var(--ink);color:var(--paper)}
+.btn-fill:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);background:var(--ochre-deep);color:#fff}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+.btn-ochre{background:var(--ochre);color:var(--ink)}
+.btn-ochre:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(224,160,32,.7)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
+.nav-toggle span{width:24px;height:2px;background:var(--ink);transition:.3s}
+
+/* ============ HERO ============ */
+.hero{
+  background:var(--ink);color:var(--paper);position:relative;overflow:hidden;
+  padding:150px 0 90px;
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}
+.hero .eyebrow{color:var(--ochre-soft)}
+.hero .eyebrow::before{background:var(--ochre-soft)}
+.hero h1{
+  font-size:clamp(3.4rem,9vw,7rem);line-height:.92;font-weight:500;
+  letter-spacing:-.02em;margin:.28em 0 .12em;
+}
+.hero h1 em{font-style:italic;color:var(--ochre);font-weight:400}
+.hero-thesis{font-size:clamp(1.05rem,2vw,1.32rem);max-width:30ch;color:var(--muted-d);margin-bottom:1.7em}
+.hero-thesis b{color:var(--paper);font-weight:500}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:2.4em}
+.hero-cta .btn-line{border-color:var(--paper);color:var(--paper)}
+.hero-cta .btn-line:hover{background:var(--paper);color:var(--ink)}
+.micro{display:flex;gap:30px;flex-wrap:wrap}
+.micro .m{display:flex;flex-direction:column}
+.micro .mv{font-family:"Fraunces";font-size:1.85rem;font-weight:500;color:var(--ochre-soft);line-height:1}
+.micro .ml{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted-d);margin-top:.5em}
+
+.hero-photo{position:relative;justify-self:center}
+.halo{
+  position:absolute;inset:-12% -8%;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,var(--ochre) 0%,rgba(224,160,32,.35) 38%,transparent 66%);
+  filter:blur(8px);z-index:0;animation:pulse 7s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+.photo-frame{
+  position:relative;z-index:1;width:min(380px,80vw);aspect-ratio:1;border-radius:26px;
+  overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(244,238,226,.08);
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.chip{
+  position:absolute;z-index:2;background:color-mix(in srgb,var(--ink-2) 78%,transparent);
+  backdrop-filter:blur(10px);border:1px solid var(--line-d);border-radius:14px;
+  padding:.65em .9em;box-shadow:var(--shadow);display:flex;align-items:center;gap:.6em;
+}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--rise);box-shadow:0 0 0 4px rgba(43,160,106,.22)}
+.chip .ct{font-size:.7rem;color:var(--muted-d);text-transform:uppercase;letter-spacing:.1em}
+.chip .cv{font-family:"Fraunces";font-size:1.05rem;color:var(--paper);font-weight:500}
+.chip-1{top:8%;left:-9%;animation:float 6s ease-in-out infinite}
+.chip-2{bottom:14%;right:-12%;animation:float 6s ease-in-out infinite .8s}
+.chip-3{bottom:-4%;left:6%;animation:float 6s ease-in-out infinite 1.6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-d);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollcue .ln{width:1px;height:34px;background:linear-gradient(var(--ochre),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ MARQUEE ============ */
+.marquee{background:var(--ochre);color:var(--ink);padding:14px 0;overflow:hidden;border-top:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06)}
+.marquee-track{display:flex;gap:42px;white-space:nowrap;width:max-content;animation:scroll 32s linear infinite;font-family:"Fraunces";font-weight:500;font-size:1.15rem;font-style:italic}
+.marquee-track span{display:inline-flex;align-items:center;gap:42px}
+.marquee-track span::after{content:"✦";font-style:normal;font-size:.7em;opacity:.55}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ============ SECTION HEADERS ============ */
+.shead{max-width:760px;margin-bottom:46px}
+.shead h2{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.02;font-weight:500;letter-spacing:-.015em;margin:.34em 0 .3em}
+.shead h2 em{font-style:italic;color:var(--ochre-deep)}
+.shead p{color:var(--muted);font-size:1.05rem;max-width:60ch}
+.pad{padding:96px 0}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .shead p{color:var(--muted-d)}
+.dark .shead h2 em{color:var(--ochre-soft)}
+.dark .eyebrow{color:var(--ochre-soft)}.dark .eyebrow::before{background:var(--ochre-soft)}
+
+/* ============ IMPACT ============ */
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px 26px;
+  position:relative;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s;
+}
+.stat:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.stat .num{font-family:"Fraunces";font-size:clamp(2.4rem,4.5vw,3.4rem);font-weight:500;line-height:1;letter-spacing:-.02em}
+.stat .num .suf{color:var(--ochre-deep)}
+.stat .lab{margin-top:.7em;font-size:.92rem;color:var(--muted);line-height:1.4}
+.stat .delta{display:inline-flex;align-items:center;gap:.35em;margin-top:1em;font-size:.78rem;font-weight:600;color:var(--rise);background:rgba(43,160,106,.1);padding:.3em .7em;border-radius:100px}
+.stat .arrow{width:13px;height:13px}
+.stat::before{content:"";position:absolute;left:0;top:0;width:4px;height:0;background:var(--ochre);transition:height .5s var(--ease)}
+.stat:hover::before{height:100%}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:56px;align-items:start}
+.about-body p{font-size:1.12rem;color:#3b372e;margin-bottom:1.1em;max-width:56ch}
+.about-body p:first-child{font-family:"Fraunces";font-size:1.45rem;line-height:1.45;color:var(--ink);font-weight:400}
+.about-body .sig{font-family:"Fraunces";font-style:italic;font-size:1.3rem;color:var(--ochre-deep);margin-top:.4em}
+.facts{display:grid;gap:14px}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fact:first-child{border-top:1px solid var(--line)}
+.fact .k{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+.fact .v{font-weight:600;text-align:right}
+.fact .v small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+
+/* ============ SERVICES ============ */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{
+  border:1px solid var(--line-d);border-radius:var(--r);padding:30px 28px;background:var(--ink-2);
+  transition:transform .4s var(--ease),background .4s,border-color .4s;position:relative;overflow:hidden;
+}
+.svc:hover{transform:translateY(-8px);background:#27221a;border-color:rgba(224,160,32,.4)}
+.svc .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(224,160,32,.14);color:var(--ochre-soft);margin-bottom:20px;transition:.4s}
+.svc:hover .ic{background:var(--ochre);color:var(--ink);transform:rotate(-6deg) scale(1.06)}
+.svc h3{font-size:1.4rem;font-weight:500;margin-bottom:.5em}
+.svc p{color:var(--muted-d);font-size:.95rem;margin-bottom:1.1em}
+.svc .tags{display:flex;flex-wrap:wrap;gap:7px}
+.svc .tags i{font-style:normal;font-size:.72rem;color:var(--ochre-soft);border:1px solid rgba(224,160,32,.28);padding:.32em .7em;border-radius:100px}
+.svc .no{position:absolute;top:22px;right:26px;font-family:"Fraunces";font-size:1rem;color:var(--muted-d);opacity:.5}
+
+/* ============ PROJECTS ============ */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px}
+.proj-card{background:var(--ink-2);border:1px solid var(--line-d);border-radius:var(--r);overflow:hidden;transition:transform .4s var(--ease),border-color .4s}
+.proj-card:hover{transform:translateY(-8px);border-color:rgba(224,160,32,.4)}
+.proj-top{padding:26px 28px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.proj-no{font-family:"Fraunces";color:var(--muted-d);font-size:1rem;opacity:.55}
+.proj-links{display:flex;gap:10px}
+.proj-btn{font-size:.78rem;font-weight:600;padding:.55em 1.1em;border-radius:100px;display:inline-flex;align-items:center;gap:.45em;transition:.25s var(--ease)}
+.proj-btn.code{border:1.5px solid var(--line-d);color:var(--paper)}
+.proj-btn.code:hover{background:var(--paper);color:var(--ink);transform:translateY(-2px)}
+.proj-btn.demo{background:var(--ochre);color:var(--ink)}
+.proj-btn.demo:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(224,160,32,.6)}
+.proj-card h3{font-size:1.5rem;font-weight:500;padding:20px 28px 0}
+.proj-card p.desc{padding:.55em 28px 0;color:var(--muted-d);font-size:.95rem;max-width:52ch}
+.proj-stack{display:flex;flex-wrap:wrap;gap:7px;padding:18px 28px 0}
+.proj-stack i{font-style:normal;font-size:.72rem;color:var(--ochre-soft);border:1px solid rgba(224,160,32,.28);padding:.32em .7em;border-radius:100px}
+.proj-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 28px 28px}
+.proj-cols h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ochre-soft);margin-bottom:.7em}
+.proj-cols ul{list-style:none;display:grid;gap:.5em}
+.proj-cols li{position:relative;padding-left:17px;color:var(--muted-d);font-size:.88rem}
+.proj-cols li::before{content:"↗";position:absolute;left:0;color:var(--rise);font-weight:700;font-size:.85em}
+@media(max-width:560px){.proj-cols{grid-template-columns:1fr}}
+
+/* ============ CASE STUDIES ============ */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin-bottom:64px}
+.case:last-child{margin-bottom:0}
+.case:nth-child(even) .case-media{order:2}
+.case-media{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);cursor:zoom-in;background:#000}
+.case-media img{width:100%;transition:transform .6s var(--ease)}
+.case-media:hover img{transform:scale(1.04)}
+.case-media .zoomtag{position:absolute;bottom:14px;right:14px;background:color-mix(in srgb,var(--ink) 80%,transparent);color:var(--paper);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.5em .8em;border-radius:100px;backdrop-filter:blur(6px);display:flex;align-items:center;gap:.5em}
+.case-tag{font-size:.74rem;text-transform:uppercase;letter-spacing:.16em;color:var(--ochre-deep);font-weight:600}
+.case h3{font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:500;margin:.4em 0 .5em;letter-spacing:-.01em}
+.case p{color:var(--muted);margin-bottom:1.4em;max-width:46ch}
+.case-metrics{display:grid;grid-template-columns:repeat(3,auto);gap:26px;justify-content:start}
+.cm .cmv{font-family:"Fraunces";font-size:1.7rem;font-weight:500;line-height:1;color:var(--ink)}
+.cm .cmv .up{color:var(--rise);font-size:1rem}
+.cm .cml{font-size:.78rem;color:var(--muted);margin-top:.5em;text-transform:uppercase;letter-spacing:.06em}
+
+/* ============ TESTIMONIALS ============ */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;
+  position:relative;transition:transform .35s var(--ease),box-shadow .35s;display:flex;flex-direction:column;
+}
+.testi-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.testi-stars{display:flex;gap:3px;margin-bottom:16px}
+.testi-stars svg{width:16px;height:16px;fill:var(--ochre);stroke:none}
+.testi-quote{font-family:"Fraunces";font-size:1.08rem;line-height:1.55;color:var(--ink);font-weight:400;flex:1;margin-bottom:22px}
+.testi-quote::before{content:"“";color:var(--ochre-deep);font-size:1.4em;line-height:0;vertical-align:-.32em}
+.testi-person{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.testi-avatar{
+  width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--ochre);
+  display:grid;place-items:center;font-family:"Fraunces";font-weight:600;font-size:.95rem;flex-shrink:0;
+}
+.testi-who b{display:block;font-size:.95rem;font-weight:600}
+.testi-who span{font-size:.8rem;color:var(--muted)}
+@media(max-width:1024px){.testi-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.testi-grid{grid-template-columns:1fr}}
+
+/* ============ WORK / GALLERY ============ */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.tab{
+  font-family:inherit;font-size:.85rem;font-weight:600;padding:.6em 1.2em;border-radius:100px;
+  border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.25s var(--ease);
+}
+.tab:hover{border-color:var(--ink)}
+.tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.subfilter{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:26px}
+.subfilter button{font-family:inherit;font-size:.78rem;font-weight:500;padding:.4em .9em;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.subfilter button:hover{color:var(--ink);border-color:var(--ochre)}
+.subfilter button.active{background:var(--ochre);color:var(--ink);border-color:var(--ochre)}
+.gallery{columns:4;column-gap:16px}
+.gitem{
+  break-inside:avoid;margin-bottom:16px;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;
+  background:#e9e1d0;box-shadow:var(--shadow-sm);opacity:0;transform:translateY(14px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease);
+}
+.gitem.in{opacity:1;transform:none}
+.gitem img{width:100%;transition:transform .6s var(--ease);background:#ddd2bd}
+.gitem:hover img{transform:scale(1.06)}
+.gitem .cap{
+  position:absolute;inset:auto 0 0 0;padding:34px 14px 12px;color:#fff;
+  background:linear-gradient(transparent,rgba(10,9,6,.86));
+  transform:translateY(8px);opacity:0;transition:.35s var(--ease);
+}
+.gitem:hover .cap{transform:none;opacity:1}
+.gitem .cap b{font-family:"Fraunces";font-weight:500;font-size:1rem;display:block}
+.gitem .cap span{font-size:.74rem;color:#e8dcc6}
+.gitem .mag{position:absolute;top:11px;right:11px;width:30px;height:30px;border-radius:50%;background:rgba(251,247,238,.92);display:grid;place-items:center;opacity:0;transform:scale(.7);transition:.3s var(--ease)}
+.gitem:hover .mag{opacity:1;transform:scale(1)}
+
+/* ============ SKILLS ============ */
+.skill-group{margin-bottom:30px}
+.skill-group h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.2em;color:var(--ochre-soft);margin-bottom:14px;font-family:"Space Grotesk";font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips .sk{
+  font-size:.85rem;padding:.5em 1em;border-radius:10px;border:1px solid var(--line-d);
+  background:var(--ink-2);color:var(--paper);transition:.25s var(--ease);cursor:default;
+}
+.chips .sk:hover{background:var(--ochre);color:var(--ink);transform:translateY(-3px);border-color:var(--ochre)}
+.chips .sk.hot{border-color:var(--ochre);color:var(--ochre-soft)}
+
+/* ============ TIMELINE ============ */
+.timeline{position:relative;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--ochre),var(--line))}
+.tl{position:relative;padding-bottom:42px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:-34px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--ochre);box-shadow:0 0 0 4px var(--paper)}
+.tl .when{font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ochre-deep);font-weight:600}
+.tl h3{font-size:1.45rem;font-weight:500;margin:.2em 0}
+.tl .role{color:var(--muted);font-weight:500;margin-bottom:.7em}
+.tl ul{list-style:none;display:grid;gap:.5em}
+.tl li{position:relative;padding-left:18px;color:#403b30;font-size:.97rem}
+.tl li::before{content:"↗";position:absolute;left:0;color:var(--rise);font-weight:700}
+
+/* ============ EDU + ACHIEVE ============ */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:46px}
+.edu-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;margin-bottom:16px;transition:.3s var(--ease)}
+.edu-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.edu-card .when{font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ochre-deep);font-weight:600}
+.edu-card h3{font-size:1.2rem;font-weight:500;margin:.25em 0}
+.edu-card p{color:var(--muted);font-size:.92rem}
+.edu-card .gpa{display:inline-block;margin-top:.6em;font-weight:600;color:var(--rise);background:rgba(43,160,106,.1);padding:.25em .7em;border-radius:100px;font-size:.82rem}
+.ach{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)}
+.ach:first-child{border-top:1px solid var(--line)}
+.ach .an{font-family:"Fraunces";font-size:2rem;font-weight:500;color:var(--ochre-deep);line-height:1;min-width:90px}
+.ach .at b{display:block;font-size:1.05rem;font-weight:600}
+.ach .at span{color:var(--muted);font-size:.92rem}
+
+/* ============ CONTACT ============ */
+.contact{background:var(--paper);padding:50px 0 92px}
+.contact-card{
+  position:relative;overflow:hidden;max-width:1120px;margin:0 auto;border-radius:36px;
+  padding:84px 32px 72px;text-align:center;color:var(--paper);
+  background:
+    radial-gradient(130% 92% at 50% -18%, rgba(111,203,160,.28), rgba(111,203,160,0) 58%),
+    linear-gradient(155deg,#17402f 0%,#0e271d 52%,#143829 100%);
+  box-shadow:0 50px 100px -46px rgba(14,39,29,.85), inset 0 0 0 1px rgba(111,203,160,.16);
+}
+.contact-card .eyebrow{justify-content:center;color:var(--ochre-soft)}
+.contact-card .eyebrow::before{background:var(--ochre-soft)}
+.contact-card h2{font-family:"Fraunces";font-size:clamp(2.2rem,6vw,4.3rem);font-weight:500;line-height:1.04;letter-spacing:-.02em;margin:.5em auto .34em;max-width:15ch}
+.contact-card .sub{color:#bcdcca;max-width:44ch;margin:0 auto 2.3em;font-size:1.08rem;line-height:1.62}
+.contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:50px}
+.btn-mail{background:#1f9d63;color:#fff}
+.btn-mail:hover{background:#26b574;transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(31,157,99,.85)}
+.btn-wa{border-color:rgba(244,238,226,.42);color:var(--paper);background:rgba(244,238,226,.04)}
+.btn-wa:hover{background:var(--paper);color:#143829;border-color:var(--paper);transform:translateY(-2px)}
+.contact-grid{display:flex;gap:42px;justify-content:center;flex-wrap:wrap;border-top:1px solid rgba(111,203,160,.18);padding-top:38px;max-width:780px;margin:0 auto}
+.cg{display:flex;flex-direction:column;gap:.3em}
+.cg .ck{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:#8fb6a0}
+.cg a,.cg span{font-family:"Fraunces";font-size:1.08rem;color:var(--paper);transition:.2s}
+.cg a:hover{color:var(--ochre-soft)}
+
+/* ============ FOOTER ============ */
+.footer{background:#0f0e0a;color:var(--muted-d);padding:30px 0;font-size:.85rem}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.footer a:hover{color:var(--ochre-soft)}
+
+/* ============ LIGHTBOX ============ */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(8,7,5,.93);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.lb.open{display:flex;opacity:1}
+.lb-img{max-width:92vw;max-height:82vh;border-radius:10px;box-shadow:0 30px 90px -20px #000;transition:transform .35s var(--ease);transform:scale(.96);cursor:zoom-in}
+.lb.open .lb-img{transform:scale(1)}
+.lb-img.zoomed{cursor:zoom-out;max-width:none;max-height:none}
+.lb-cap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);text-align:center;color:#fff;max-width:90vw}
+.lb-cap b{font-family:"Fraunces";font-size:1.15rem;display:block;font-weight:500}
+.lb-cap span{font-size:.85rem;color:#cfc4ad}
+.lb-x{position:fixed;top:20px;right:24px;width:46px;height:46px;border-radius:50%;background:rgba(244,238,226,.12);border:1px solid rgba(244,238,226,.2);color:#fff;font-size:1.4rem;cursor:pointer;transition:.25s;display:grid;place-items:center}
+.lb-x:hover{background:var(--ochre);color:var(--ink);transform:rotate(90deg)}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:rgba(244,238,226,.1);border:1px solid rgba(244,238,226,.2);color:#fff;font-size:1.4rem;cursor:pointer;transition:.25s;display:grid;place-items:center}
+.lb-nav:hover{background:var(--ochre);color:var(--ink)}
+.lb-prev{left:22px}.lb-next{right:22px}
+.lb-count{position:fixed;top:26px;left:24px;color:#cfc4ad;font-size:.85rem;letter-spacing:.1em}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1024px){
+  .gallery{columns:3}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .impact-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:860px){
+  .nav-links{position:fixed;inset:0 0 0 auto;width:min(300px,80vw);background:var(--ink);color:var(--paper);flex-direction:column;align-items:flex-start;justify-content:center;gap:26px;padding:40px;transform:translateX(100%);transition:transform .4s var(--ease);z-index:95}
+  .nav-links.open{transform:none}
+  .nav-links a{color:var(--paper);font-size:1.1rem;opacity:.9}
+  .nav-links .btn{background:var(--ochre);color:var(--ink)}
+  .nav-toggle{display:flex;z-index:96}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle.open span:nth-child(2){opacity:0}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .hero-grid{grid-template-columns:1fr;gap:60px;text-align:center}
+  .hero .eyebrow,.micro{justify-content:center}
+  .hero-cta,.micro{justify-content:center}
+  .hero-thesis{margin-left:auto;margin-right:auto}
+  .about-grid,.two{grid-template-columns:1fr;gap:34px}
+  .case,.case:nth-child(even) .case-media{grid-template-columns:1fr;order:unset}
+  .case-media{order:0!important}
+  .gallery{columns:2}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  .pad{padding:70px 0}
+  .hero{padding:120px 0 70px}
+  .impact-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .svc-grid{grid-template-columns:1fr}
+  .micro{gap:22px}
+  .case-metrics{gap:18px}
+  .contact-grid{gap:26px}
+  .contact-card{padding:56px 18px 52px;border-radius:24px}
+  .gallery{columns:2;column-gap:11px}
+  .gitem{margin-bottom:11px}
+  .chip-1{left:-2%}.chip-2{right:-2%}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.001s!important;scroll-behavior:auto}
+  .reveal,.gitem{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">
+    <span class="monogram">ZA</span>
+    <span>Zoha Ali<small>Marketer · Developer</small></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#cases">Case Studies</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="btn btn-fill">Let's talk</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">Digital Marketing × Full-Stack Development</span>
+      <h1 class="reveal d1">Zoha <em>Ali</em></h1>
+      <p class="hero-thesis reveal d2">I make brands <b>get found</b> — and build the websites that <b>convert</b> them. Part growth marketer, part developer, all measurable results.</p>
+      <div class="hero-cta reveal d3">
+        <a href="#work" class="btn btn-ochre">View the work →</a>
+        <a href="assets/img/profile/zoha-resume.jpg" target="_blank" class="btn btn-line">View résumé</a>
+      </div>
+      <div class="micro reveal d4">
+        <div class="m"><span class="mv" data-count="650" data-suffix="K">0</span><span class="ml">Pinterest views<br>(from 2K)</span></div>
+        <div class="m"><span class="mv" data-count="2.58" data-suffix="M" data-dec="2">0</span><span class="ml">Peak monthly<br>views unlocked</span></div>
+        <div class="m"><span class="mv" data-count="1200" data-comma="1">0</span><span class="ml">Daily website<br>clicks driven</span></div>
+      </div>
+    </div>
+    <div class="hero-photo reveal d2">
+      <div class="halo"></div>
+      <div class="photo-frame"><img src="assets/img/profile/zoha.jpg" alt="Zoha Ali" width="380" height="380"></div>
+      <div class="chip chip-1"><span class="dot"></span><div><div class="ct">Organic reach</div><div class="cv">+191%</div></div></div>
+      <div class="chip chip-2"><span class="dot"></span><div><div class="ct">Views</div><div class="cv">2.58M</div></div></div>
+      <div class="chip chip-3"><span class="dot"></span><div><div class="ct">Stack</div><div class="cv">React · SEO</div></div></div>
+    </div>
+  </div>
+  <div class="scrollcue"><span>Scroll</span><span class="ln"></span></div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>SEO &amp; Technical SEO Social Media Growth Paid Ads — Meta &amp; Google React Web Development Brand &amp; Graphic Design Pinterest Marketing Content Strategy Analytics &amp; Reporting</span>
+    <span>SEO &amp; Technical SEO Social Media Growth Paid Ads — Meta &amp; Google React Web Development Brand &amp; Graphic Design Pinterest Marketing Content Strategy Analytics &amp; Reporting</span>
+  </div>
+</div>
+
+<!-- IMPACT -->
+<section class="pad" id="impact">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Proof, not promises</span>
+      <h2>Numbers that <em>climbed</em>.</h2>
+      <p>Every account I touch is measured. Here's the growth — pulled straight from the dashboards you'll see further down.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="stat reveal"><div class="num"><span data-count="2.58" data-dec="2">0</span><span class="suf">M</span></div><div class="lab">Monthly views unlocked for O3 Entertainment</div><div class="delta"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>from 1,365</div></div>
+      <div class="stat reveal d1"><div class="num"><span data-count="586" >0</span><span class="suf">K</span></div><div class="lab">Monthly Pinterest impressions, Rug &amp; Kilim</div><div class="delta"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>+46%</div></div>
+      <div class="stat reveal d2"><div class="num"><span data-count="1200" data-comma="1">0</span></div><div class="lab">Daily clicks driven to captures-ai.com via SEO</div><div class="delta"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>organic</div></div>
+      <div class="stat reveal d3"><div class="num"><span data-count="65" data-prefix="DA ">0</span><span class="suf">+</span></div><div class="lab">Authority domains used for white-hat backlinks</div><div class="delta"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H9M17 7v8"/></svg>high quality</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="pad" id="about" style="background:var(--paper-2)">
+  <div class="wrap about-grid">
+    <div class="about-body reveal">
+      <span class="eyebrow">About</span>
+      <p style="margin-top:1em">A results-driven web developer and content strategist who lives where marketing meets engineering.</p>
+      <p>I scale digital platforms end to end — growing a Pinterest account from 2K to 650K monthly views, pushing organic web traffic to 1,200 daily clicks, and building responsive, user-centric React applications that turn that attention into action.</p>
+      <p>I work across SEO, social media management, paid campaigns and brand design, and I lean on modern AI tools to move faster without losing the craft. Whether it's a heritage rug brand in the US or an AI startup, my job is the same: make it get found, and make it convert.</p>
+      <p class="sig">— Zoha Ali, Multan 🇵🇰</p>
+    </div>
+    <div class="facts reveal d1">
+      <div class="fact"><span class="k">Based in</span><span class="v">Multan, Pakistan</span></div>
+      <div class="fact"><span class="k">Roles</span><span class="v">Marketer<small>+ Full-Stack Dev</small></span></div>
+      <div class="fact"><span class="k">Now</span><span class="v">SEO &amp; Social Specialist<small>Two Tech LLC</small></span></div>
+      <div class="fact"><span class="k">Founded</span><span class="v">Suno Saheli Jewelry<small>e-commerce brand</small></span></div>
+      <div class="fact"><span class="k">Languages</span><span class="v">Urdu · English</span></div>
+      <div class="fact"><span class="k">Education</span><span class="v">BS ICT<small>BZU Multan · GPA 3.38</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="pad dark" id="services">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">What I do</span>
+      <h2>Five ways I help brands <em>grow</em>.</h2>
+      <p>One operator, the whole funnel — from getting discovered, to the design people fall for, to the site that closes the deal.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><span class="no">01</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>Web Development</h3><p>Fast, responsive, conversion-focused sites and storefronts — built clean and shipped quick.</p><div class="tags"><i>React</i><i>JavaScript</i><i>Tailwind</i><i>Responsive</i></div></div>
+      <div class="svc reveal d1"><span class="no">02</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h3>SEO &amp; Technical SEO</h3><p>Keyword research, on- and off-page optimization, and white-hat backlinks that move rankings.</p><div class="tags"><i>On-Page</i><i>Backlinks</i><i>DA 65+</i><i>Search Console</i></div></div>
+      <div class="svc reveal d2"><span class="no">03</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Social Media Management</h3><p>Strategy, content and community across every major platform — built to grow, not just post.</p><div class="tags"><i>Instagram</i><i>Pinterest</i><i>TikTok</i><i>YouTube</i></div></div>
+      <div class="svc reveal"><span class="no">04</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div><h3>Paid Ads</h3><p>Meta and Google campaigns with sharp targeting, creative testing and conversion tracking.</p><div class="tags"><i>Meta Ads</i><i>Google Ads</i><i>Retargeting</i><i>ROI</i></div></div>
+      <div class="svc reveal d1"><span class="no">05</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="13" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="14" r="2.5"/><path d="M12 22a10 10 0 1 1 0-20"/></svg></div><h3>Brand &amp; Graphic Design</h3><p>Logos, full brand systems and scroll-stopping social creatives that look as good as they perform.</p><div class="tags"><i>Logo</i><i>Branding</i><i>Social Posts</i><i>Menus</i></div></div>
+      <div class="svc reveal d2"><span class="no">06</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><h3>Analytics &amp; Reporting</h3><p>Clear dashboards and monthly recaps so you always know what's working and what's next.</p><div class="tags"><i>GA / GSC</i><i>Clarity</i><i>Insights</i><i>Recaps</i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="pad dark" id="projects">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Featured build</span>
+      <h2>Website <em>Development</em>.</h2>
+      <p>A full-stack e-commerce platform I designed and built end-to-end — from product catalog to checkout to an admin dashboard.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-no">01</span>
+          <div class="proj-links">
+            <a href="https://github.com/zohaali782/ecommerce-fullstack-design" target="_blank" rel="noopener" class="proj-btn code">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.08.78 2.18v3.23c0 .3.21.66.79.55A10.99 10.99 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5Z"/></svg>
+              Code
+            </a>
+            <a href="https://ecommerce-fullstack-design-pearl.vercel.app/" target="_blank" rel="noopener" class="proj-btn demo">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+        <h3>E-Commerce Full-Stack Platform</h3>
+        <p class="desc">A complete online store built from scratch — product catalog, cart and checkout flow, user authentication, and an admin dashboard to manage it all.</p>
+        <div class="proj-stack">
+          <i>React.js</i><i>Node.js</i><i>MongoDB</i><i>REST API</i><i>Full-Stack</i>
+        </div>
+        <div class="proj-cols">
+          <div>
+            <h4>Key Features</h4>
+            <ul>
+              <li>Product listing &amp; catalog browsing</li>
+              <li>Cart &amp; checkout system</li>
+              <li>Login / signup authentication</li>
+              <li>Admin panel — products, orders &amp; users</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What I Learned</h4>
+            <ul>
+              <li>Building scalable full-stack apps</li>
+              <li>REST API integration front-to-back</li>
+              <li>MongoDB database design</li>
+              <li>End-to-end deployment</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="pad" id="cases">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Selected case studies</span>
+      <h2>Before I touched it. <em>After</em> I did.</h2>
+      <p>Three accounts, three different industries, one pattern — the line goes up. Click any screen to open it full-size.</p>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-media" data-lb="design_09"><img src="assets/img/design/design_09.jpg" alt="O3 Entertainment before and after analytics" loading="lazy"><span class="zoomtag">⤢ Click to zoom</span></div>
+      <div class="case-copy">
+        <span class="case-tag">O3 Entertainment · Talent Agency</span>
+        <h3>From 1.3K views to 2.58 million</h3>
+        <p>I took over analytics, social management and design for a talent &amp; artist-booking agency — rebuilding the content mix around reels and a sharper visual identity.</p>
+        <div class="case-metrics">
+          <div class="cm"><div class="cmv">2.58M</div><div class="cml">Monthly views</div></div>
+          <div class="cm"><div class="cmv">1,157 <span class="up">↗</span></div><div class="cml">Accounts reached</div></div>
+          <div class="cm"><div class="cmv">99.7%</div><div class="cml">Reach via reels</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-media" data-lb="pin_rk_stats"><img src="assets/img/social/pin_rk_stats.jpg" alt="Rug and Kilim Pinterest analytics" loading="lazy"><span class="zoomtag">⤢ Click to zoom</span></div>
+      <div class="case-copy">
+        <span class="case-tag">Rug &amp; Kilim · US Heritage Brand</span>
+        <h3>Half a million Pinterest impressions a month</h3>
+        <p>Managing Pinterest for an American heritage rug brand — pin strategy, board curation and paid campaigns that turned browsing into outbound clicks to the store.</p>
+        <div class="case-metrics">
+          <div class="cm"><div class="cmv">586K <span class="up">↗</span></div><div class="cml">Impressions · +46%</div></div>
+          <div class="cm"><div class="cmv">4.77K <span class="up">↗</span></div><div class="cml">Clicks · +70%</div></div>
+          <div class="cm"><div class="cmv">238K <span class="up">↗</span></div><div class="cml">Audience · +35%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-media" data-lb="pin_aitwo_stats"><img src="assets/img/social/pin_aitwo_stats.jpg" alt="Aitwo Pinterest growth analytics" loading="lazy"><span class="zoomtag">⤢ Click to zoom</span></div>
+      <div class="case-copy">
+        <span class="case-tag">Aitwo · AI Startup</span>
+        <h3>A whole AI brand, across every channel</h3>
+        <p>End-to-end growth for an AI company — Pinterest, Instagram and YouTube content plus SEO across its web properties, tracked in Search Console and Microsoft Clarity.</p>
+        <div class="case-metrics">
+          <div class="cm"><div class="cmv">173K <span class="up">↗</span></div><div class="cml">Impressions · +191%</div></div>
+          <div class="cm"><div class="cmv">7.7K <span class="up">↗</span></div><div class="cml">Engaged · +187%</div></div>
+          <div class="cm"><div class="cmv">110K <span class="up">↗</span></div><div class="cml">Audience · +132%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / GALLERY -->
+<section class="pad" id="work" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">The full archive · 50+ screens</span>
+      <h2>Browse the <em>work</em>.</h2>
+      <p>Real dashboards, real campaigns, real design. Tap any image to open it crisp and full-screen.</p>
+    </div>
+    <div class="tabs reveal" id="tabs">
+      <button class="tab active" data-tab="social">Social Media</button>
+      <button class="tab" data-tab="ads">Paid Ads</button>
+      <button class="tab" data-tab="design">Design &amp; Branding</button>
+    </div>
+    <div class="subfilter reveal" id="subfilter"></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="pad dark" id="skills">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Core skills</span>
+      <h2>The full <em>toolkit</em>.</h2>
+    </div>
+    <div class="reveal">
+      <div class="skill-group">
+        <h4>SEO &amp; Search</h4>
+        <div class="chips">
+          <span class="sk hot">White Hat SEO</span><span class="sk hot">Backlink Building</span><span class="sk">Off-Page SEO</span><span class="sk">On-Page SEO</span><span class="sk">Link Building</span><span class="sk">DA 65+ Domains</span><span class="sk">Keyword Research</span><span class="sk">Google Rankings</span><span class="sk">Semrush</span><span class="sk">Search Console</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Social Media &amp; Content</h4>
+        <div class="chips">
+          <span class="sk">Pinterest</span><span class="sk">Instagram</span><span class="sk">TikTok</span><span class="sk">LinkedIn</span><span class="sk">Facebook</span><span class="sk">Twitter / X</span><span class="sk">YouTube</span><span class="sk">Content Creation</span><span class="sk">Hashtag Research</span><span class="sk">AI Content Strategy</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Web &amp; Development</h4>
+        <div class="chips">
+          <span class="sk hot">React</span><span class="sk">HTML</span><span class="sk">CSS</span><span class="sk">JavaScript</span><span class="sk">Tailwind</span><span class="sk">Responsive Design</span><span class="sk">VS Code</span><span class="sk">Git / GitHub</span><span class="sk">Chrome DevTools</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Technical &amp; Soft Skills</h4>
+        <div class="chips">
+          <span class="sk">Project Management</span><span class="sk">Digital Marketing</span><span class="sk">Market Research</span><span class="sk">SEO Reporting</span><span class="sk">Communication</span><span class="sk">Problem Solving</span><span class="sk">Workflow Optimization</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="pad" id="experience">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Experience</span>
+      <h2>Where I've put it to <em>work</em>.</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl">
+        <div class="when">2026 — Present</div>
+        <h3>Two Tech LLC</h3>
+        <div class="role">SEO &amp; Social Media Specialist</div>
+        <ul>
+          <li>Run SEO strategy to monetize digital content for captures-ai.com.</li>
+          <li>Grew organic traffic to 1,200 daily clicks through technical keyword optimization.</li>
+          <li>Maintained brand consistency and a high-quality visual presence across social platforms.</li>
+        </ul>
+      </div>
+      <div class="tl">
+        <div class="when">2023 — 2025</div>
+        <h3>Aitwo</h3>
+        <div class="role">Social Media Strategist</div>
+        <ul>
+          <li>Created and managed the marketing budget for efficient allocation and stronger ROI.</li>
+          <li>Led market research to identify emerging trends, customer needs and competitor strategy.</li>
+          <li>Scaled Pinterest, Instagram and YouTube alongside SEO across the brand's web properties.</li>
+        </ul>
+      </div>
+      <div class="tl">
+        <div class="when">2024 — 2025</div>
+        <h3>Suno Saheli Jewelry</h3>
+        <div class="role">Founder &amp; Developer</div>
+        <ul>
+          <li>Founded and managed an e-commerce jewelry brand, overseeing end-to-end operations.</li>
+          <li>Designed a user-centric digital storefront focused on high-conversion aesthetics.</li>
+          <li>Handled inventory management and digital marketing to build a consistent brand identity.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDU + ACHIEVE -->
+<section class="pad" id="edu" style="background:var(--paper-2)">
+  <div class="wrap two">
+    <div class="reveal">
+      <span class="eyebrow">Education</span>
+      <h2 class="serif" style="font-size:2rem;font-weight:500;margin:.4em 0 1em">Academics</h2>
+      <div class="edu-card">
+        <div class="when">2023 — 2027</div>
+        <h3>BS Information &amp; Communication Technology</h3>
+        <p>Bahauddin Zakariya University, Multan</p>
+        <span class="gpa">GPA 3.38 / 4.0</span>
+      </div>
+      <div class="edu-card">
+        <div class="when">2019 — 2021</div>
+        <h3>Intermediate</h3>
+        <p>Punjab Group of Colleges</p>
+        <span class="gpa">1034 / 1100 marks</span>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <span class="eyebrow">Achievements</span>
+      <h2 class="serif" style="font-size:2rem;font-weight:500;margin:.4em 0 1em">Highlights</h2>
+      <div class="ach"><div class="an">650K</div><div class="at"><b>Organic Pinterest growth</b><span>Scaled monthly views from 2K to 650K through pure organic strategy.</span></div></div>
+      <div class="ach"><div class="an">1,200</div><div class="at"><b>SEO traffic win</b><span>Drove daily website clicks to 1,200 via technical keyword optimization.</span></div></div>
+      <div class="ach"><div class="an">∞</div><div class="at"><b>Full web stack</b><span>Built responsive, production sites with HTML, CSS, JavaScript &amp; React.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <span class="eyebrow">Let's talk</span>
+      <h2>Want your dashboard to look like these?</h2>
+      <p class="sub">Tell me your platform and your goal — I'll come back with a clear growth plan and the numbers I'd aim for.</p>
+      <div class="contact-actions">
+        <a href="mailto:zohaali7182@gmail.com?subject=Growth%20plan%20enquiry&body=Hi%20Zoha%2C%0A%0AMy%20platform%3A%20%0AMy%20goal%3A%20%0A" class="btn btn-mail">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Email me
+        </a>
+        <a href="https://wa.me/923257793455?text=Hi%20Zoha%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20talk%20about%20growing%20my%20platform." target="_blank" rel="noopener" class="btn btn-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.749-.983zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <div class="contact-grid">
+        <div class="cg"><span class="ck">Email</span><a href="mailto:zohaali7182@gmail.com">zohaali7182@gmail.com</a></div>
+        <div class="cg"><span class="ck">Phone</span><a href="tel:+923257793455">+92 325 7793455</a></div>
+        <div class="cg"><span class="ck">Location</span><span>Multan, Pakistan</span></div>
+        <div class="cg"><span class="ck">Social</span><a href="https://www.linkedin.com/in/zoha-ali-7b96123a7" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/zohaali782" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span id="yr"></span> Zoha Ali — Digital Marketer &amp; Full-Stack Developer</span>
+    <span>Designed &amp; built to convert · Multan 🇵🇰</span>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <button class="lb-x" id="lbX" aria-label="Close">✕</button>
+  <span class="lb-count" id="lbCount"></span>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <img class="lb-img" id="lbImg" alt="" draggable="false">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+const DATA = {"design":[{"src":"assets/img/design/design_00.jpg","title":"Logo Design Suite","sub":"Brand marks for cafes, dessert & lifestyle labels","w":2880,"h":1620,"orient":"landscape"},{"src":"assets/img/design/design_01.jpg","title":"Blooms Cafe \u2014 Brand Identity","sub":"Menus, cup design, standees & launch creatives","w":2880,"h":1620,"orient":"landscape"},{"src":"assets/img/design/design_03.jpg","title":"Social Post Design \u2014 Travel","sub":"Campaign creatives for R&B Global travel","w":2880,"h":1620,"orient":"landscape"},{"src":"assets/img/design/design_05.jpg","title":"Social Post Design \u2014 Tours","sub":"Highlight reels & promo carousels","w":2880,"h":1620,"orient":"landscape"},{"src":"assets/img/design/design_14.jpg","title":"826 Bistro Coffee","sub":"Full menu system & page management","w":2880,"h":1620,"orient":"landscape"},{"src":"assets/img/design/design_15.jpg","title":"Brew n' Crunch","sub":"Cafe branding & social design","w":2880,"h":1620,"orient":"landscape"},{"src":"assets/img/design/design_16.jpg","title":"Skin Luxe Aesthetic","sub":"Aesthetic clinic content design","w":2880,"h":1620,"orient":"landscape"},{"src":"assets/img/design/design_17.jpg","title":"The Deese Gadgets","sub":"Product e-commerce creatives","w":2880,"h":1620,"orient":"landscape"},{"src":"assets/img/design/design_09.jpg","title":"O3 Entertainment \u2014 Before / After","sub":"Views 1.3K \u2192 2.58M after takeover","w":2880,"h":1620,"orient":"landscape"},{"src":"assets/img/design/design_11.jpg","title":"Radiant Smile Dental \u2014 Before / After","sub":"Analytics, social management & design","w":2880,"h":1620,"orient":"landscape"},{"src":"assets/img/design/design_13.jpg","title":"Nippon Explorer \u2014 Before / After","sub":"Travel brand growth & creative","w":2880,"h":1620,"orient":"landscape"}],"ig":[{"src":"assets/img/social/ig_nyla_dash.jpg","title":"Nyla Monroe \u2014 Insights","sub":"265.7K views \u00b7 17K interactions \u00b7 +280 followers","w":720,"h":1599,"orient":"portrait"},{"src":"assets/img/social/ig_nyla_feed.jpg","title":"Nyla Monroe \u2014 Feed","sub":"Curated grid & content strategy","w":720,"h":1599,"orient":"portrait"},{"src":"assets/img/social/ig_nova_dash.jpg","title":"Nova Riley \u2014 Insights","sub":"Professional dashboard growth","w":800,"h":1600,"orient":"portrait"},{"src":"assets/img/social/ig_nova_feed.jpg","title":"Nova Riley \u2014 Feed","sub":"Aesthetic content planning","w":797,"h":1600,"orient":"portrait"},{"src":"assets/img/social/ig_amayra_dash.jpg","title":"Amayra \u2014 Insights","sub":"Reach & engagement uplift","w":801,"h":1600,"orient":"portrait"},{"src":"assets/img/social/ig_amayra_feed.jpg","title":"Amayra \u2014 Feed","sub":"Brand-consistent grid","w":813,"h":1600,"orient":"portrait"},{"src":"assets/img/social/ig_aitwo_dash.jpg","title":"Aitwo \u2014 Insights","sub":"AI brand account management","w":720,"h":1599,"orient":"portrait"},{"src":"assets/img/social/ig_aitwo_dash2.jpg","title":"Aitwo \u2014 Dashboard","sub":"Performance tracking","w":576,"h":1280,"orient":"portrait"}],"pin":[{"src":"assets/img/social/pin_rk_stats.jpg","title":"USA Brand \u2014 Monthly","sub":"586K impressions \u00b7 +70% outbound clicks","w":1919,"h":614,"orient":"landscape"},{"src":"assets/img/social/pin_rk_graph.jpg","title":"USA Brand \u2014 Trend","sub":"Sustained impression growth","w":1919,"h":688,"orient":"landscape"},{"src":"assets/img/social/pin_rk_ads.jpg","title":"USA Brand \u2014 Pin Ads","sub":"Paid Pinterest campaign results","w":1897,"h":847,"orient":"landscape"},{"src":"assets/img/social/pin_sp_main.jpg","title":"SmartPick Store","sub":"Fresh organic e-commerce account","w":1919,"h":959,"orient":"landscape"},{"src":"assets/img/social/pin_sp_analytics.jpg","title":"SmartPick \u2014 Analytics","sub":"Organic reach analytics","w":1919,"h":761,"orient":"landscape"},{"src":"assets/img/social/pin_sp_audience.jpg","title":"SmartPick \u2014 Audience","sub":"Audience insights & targeting","w":1919,"h":798,"orient":"landscape"},{"src":"assets/img/social/pin_aitwo_stats.jpg","title":"Aitwo \u2014 Pinterest","sub":"173K impressions \u00b7 +191% in 30 days","w":720,"h":1599,"orient":"portrait"},{"src":"assets/img/social/pin_aitwo_board.jpg","title":"Aitwo \u2014 Boards","sub":"Themed board curation","w":576,"h":1280,"orient":"portrait"}],"tt":[{"src":"assets/img/social/tt_movies.jpg","title":"Movie Clips \u2014 Viral","sub":"Fast-growing clips account","w":1080,"h":1080,"orient":"landscape"},{"src":"assets/img/social/tt_magic.jpg","title":"Magic Tricks \u2014 Viral","sub":"Viral niche channel","w":702,"h":1600,"orient":"portrait"},{"src":"assets/img/social/tt_reno.jpg","title":"House Renovation","sub":"Renovation niche stats","w":576,"h":1280,"orient":"portrait"}],"yt":[{"src":"assets/img/social/yt_analytics.jpg","title":"Aitwo \u2014 Analytics","sub":"Channel performance dashboard","w":576,"h":1280,"orient":"portrait"},{"src":"assets/img/social/yt_channel.jpg","title":"Aitwo \u2014 Channel","sub":"Channel build & branding","w":720,"h":1599,"orient":"portrait"},{"src":"assets/img/social/yt_alexa_analytics.jpg","title":"Alexa Aitwo \u2014 Analytics","sub":"Multi-channel analytics","w":576,"h":1280,"orient":"portrait"},{"src":"assets/img/social/yt_recap.jpg","title":"Aitwo \u2014 Recap","sub":"Monthly recap reporting","w":720,"h":1599,"orient":"portrait"},{"src":"assets/img/social/yt_aesthetic.jpg","title":"Aesthetic Intelligence","sub":"Sister channel growth","w":576,"h":1280,"orient":"portrait"},{"src":"assets/img/social/yt_gsc.jpg","title":"Search Console","sub":"SEO performance across Aitwo web","w":877,"h":1600,"orient":"portrait"}],"ads":[{"src":"assets/img/ads/ads_fb_dash.jpg","title":"Meta Ads \u2014 Campaigns","sub":"13 campaigns \u00b7 156K impressions \u00b7 91.8K reach","w":1320,"h":744,"orient":"landscape"},{"src":"assets/img/ads/ads_fb_insights.jpg","title":"Meta \u2014 Audience Insights","sub":"Audience & demographics analysis","w":1317,"h":693,"orient":"landscape"},{"src":"assets/img/ads/ads_fb_ads.jpg","title":"Meta \u2014 Ad Sets","sub":"Ad-set structure & testing","w":1323,"h":742,"orient":"landscape"},{"src":"assets/img/ads/ads_fb_ads2.jpg","title":"Meta \u2014 Performance","sub":"Conversion-optimised delivery","w":1278,"h":738,"orient":"landscape"},{"src":"assets/img/ads/ads_google_camp.jpg","title":"Google Ads \u2014 Campaign","sub":"Search & display campaign build","w":1320,"h":737,"orient":"landscape"},{"src":"assets/img/ads/ads_google_camp2.jpg","title":"Google Ads \u2014 Results","sub":"Click & conversion tracking","w":1323,"h":746,"orient":"landscape"},{"src":"assets/img/ads/ads_google_organic.jpg","title":"Google \u2014 Organic Reach","sub":"Organic vs paid analysis","w":1322,"h":741,"orient":"landscape"},{"src":"assets/img/ads/ads_clarity.jpg","title":"Microsoft Clarity","sub":"Heatmaps & session analytics","w":771,"h":1600,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_01.jpg","title":"Ad Creative #1","sub":"Campaign creative & copy","w":424,"h":570,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_02.jpg","title":"Ad Creative #2","sub":"Campaign creative & copy","w":417,"h":572,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_03.jpg","title":"Ad Creative #3","sub":"Campaign creative & copy","w":412,"h":573,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_04.jpg","title":"Ad Creative #4","sub":"Campaign creative & copy","w":492,"h":680,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_05.jpg","title":"Ad Creative #5","sub":"Campaign creative & copy","w":488,"h":680,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_06.jpg","title":"Ad Creative #6","sub":"Campaign creative & copy","w":388,"h":537,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_07.jpg","title":"Ad Creative #7","sub":"Campaign creative & copy","w":403,"h":537,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_08.jpg","title":"Ad Creative #8","sub":"Campaign creative & copy","w":396,"h":537,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_09.jpg","title":"Ad Creative #9","sub":"Campaign creative & copy","w":316,"h":434,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_10.jpg","title":"Ad Creative #10","sub":"Campaign creative & copy","w":327,"h":434,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_11.jpg","title":"Ad Creative #11","sub":"Campaign creative & copy","w":318,"h":434,"orient":"portrait"},{"src":"assets/img/ads/ads_creative_12.jpg","title":"Ad Creative #12","sub":"Campaign creative & copy","w":320,"h":445,"orient":"portrait"}]};
+
+// ---- build lookup of every item by basename key (for case-study deep links) ----
+const ALL = [].concat(...Object.values(DATA));
+const byKey = {};
+ALL.forEach(it=>{ const k = it.src.split('/').pop().replace(/\.[^.]+$/,''); byKey[k]=it; });
+
+// ---- gallery groups ----
+const GROUPS = {
+  social: {
+    subs: [
+      {id:'all',  label:'All'},
+      {id:'ig',   label:'Instagram'},
+      {id:'pin',  label:'Pinterest'},
+      {id:'tt',   label:'TikTok'},
+      {id:'yt',   label:'YouTube'}
+    ],
+    get:(sub)=> sub==='all'
+      ? [].concat(DATA.ig,DATA.pin,DATA.tt,DATA.yt)
+      : DATA[sub]
+  },
+  ads:    { subs: [], get:()=> DATA.ads },
+  design: { subs: [], get:()=> DATA.design }
+};
+
+let currentTab = 'social';
+let currentSub = 'all';
+let viewItems  = [];
+
+const gallery   = document.getElementById('gallery');
+const subfilter = document.getElementById('subfilter');
+
+function renderSub(){
+  const subs = GROUPS[currentTab].subs;
+  subfilter.innerHTML = '';
+  subfilter.style.display = subs.length ? 'flex' : 'none';
+  subs.forEach(s=>{
+    const b=document.createElement('button');
+    b.textContent=s.label; b.className = (s.id===currentSub?'active':'');
+    b.onclick=()=>{ currentSub=s.id; renderSub(); renderGallery(); };
+    subfilter.appendChild(b);
+  });
+}
+
+function renderGallery(){
+  viewItems = GROUPS[currentTab].get(currentSub);
+  gallery.innerHTML='';
+  viewItems.forEach((it,i)=>{
+    const d=document.createElement('div');
+    d.className='gitem'; d.style.transitionDelay=(Math.min(i,8)*40)+'ms';
+    d.innerHTML=`<img src="${it.src}" alt="${it.title}" loading="lazy" draggable="false">
+      <span class="mag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#171510" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+      <div class="cap"><b>${it.title}</b><span>${it.sub}</span></div>`;
+    d.onclick=()=>openLB(viewItems,i);
+    gallery.appendChild(d);
+    galleryObs.observe(d);
+  });
+}
+
+const galleryObs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); galleryObs.unobserve(e.target);} });
+},{threshold:.08});
+
+document.querySelectorAll('#tabs .tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    currentTab=t.dataset.tab; currentSub='all';
+    renderSub(); renderGallery();
+  };
+});
+renderSub(); renderGallery();
+
+// ---- LIGHTBOX ----
+const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'),
+      lbCap=document.getElementById('lbCap'), lbCount=document.getElementById('lbCount');
+let lbList=[], lbIdx=0;
+
+function showLB(){
+  const it=lbList[lbIdx];
+  lbImg.classList.remove('zoomed');
+  lbImg.src=it.src; lbImg.alt=it.title;
+  lbCap.innerHTML=`<b>${it.title}</b><span>${it.sub}</span>`;
+  lbCount.textContent=(lbIdx+1)+' / '+lbList.length;
+  const multi = lbList.length>1;
+  document.getElementById('lbPrev').style.display=multi?'grid':'none';
+  document.getElementById('lbNext').style.display=multi?'grid':'none';
+}
+function openLB(list,i){ lbList=list; lbIdx=i; lb.classList.add('open'); document.body.style.overflow='hidden'; showLB(); }
+function closeLB(){ lb.classList.remove('open'); document.body.style.overflow=''; lbImg.classList.remove('zoomed'); }
+function nav(d){ lbIdx=(lbIdx+d+lbList.length)%lbList.length; showLB(); }
+
+document.getElementById('lbX').onclick=closeLB;
+document.getElementById('lbPrev').onclick=(e)=>{e.stopPropagation();nav(-1);};
+document.getElementById('lbNext').onclick=(e)=>{e.stopPropagation();nav(1);};
+lb.onclick=(e)=>{ if(e.target===lb) closeLB(); };
+lbImg.onclick=(e)=>{ e.stopPropagation(); lbImg.classList.toggle('zoomed'); };
+document.addEventListener('keydown',(e)=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLB();
+  if(e.key==='ArrowRight')nav(1);
+  if(e.key==='ArrowLeft')nav(-1);
+});
+
+// case-study media -> open single-image lightbox
+document.querySelectorAll('[data-lb]').forEach(el=>{
+  el.onclick=()=>{ const it=byKey[el.dataset.lb]; if(it) openLB([it],0); };
+});
+
+// ---- COUNT UP ----
+function animateCount(el){
+  const target=parseFloat(el.dataset.count);
+  const dec=parseInt(el.dataset.dec||'0');
+  const comma=el.dataset.comma==='1';
+  const prefix=el.dataset.prefix||''; const suffix=el.dataset.suffix||'';
+  const dur=1500, t0=performance.now();
+  function frame(t){
+    const p=Math.min((t-t0)/dur,1);
+    const e=1-Math.pow(1-p,3);
+    let v=target*e;
+    let out = dec>0 ? v.toFixed(dec) : Math.round(v).toString();
+    if(comma) out=Math.round(v).toLocaleString('en-US');
+    el.textContent=prefix+out+suffix;
+    if(p<1)requestAnimationFrame(frame);
+    else el.textContent=prefix+(dec>0?target.toFixed(dec):(comma?Math.round(target).toLocaleString('en-US'):Math.round(target)))+suffix;
+  }
+  requestAnimationFrame(frame);
+}
+const countObs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ animateCount(e.target); countObs.unobserve(e.target);} });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>countObs.observe(el));
+
+// ---- REVEAL ----
+const revObs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revObs.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+// ---- NAV ----
+const navBar=document.getElementById('nav');
+addEventListener('scroll',()=>navBar.classList.toggle('scrolled',scrollY>40));
+const toggle=document.getElementById('navToggle'), links=document.getElementById('navLinks');
+toggle.onclick=()=>{ toggle.classList.toggle('open'); links.classList.toggle('open'); };
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>{ toggle.classList.remove('open'); links.classList.remove('open'); });
+
+// view-only images: block right-click "save image" and drag-to-save on all images
+document.addEventListener('contextmenu',e=>{ if(e.target&&e.target.tagName==='IMG') e.preventDefault(); });
+document.addEventListener('dragstart',e=>{ if(e.target&&e.target.tagName==='IMG') e.preventDefault(); });
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+</script>
+</body>
+</html>
